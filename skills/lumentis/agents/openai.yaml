@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lumentis"
+  short_description: "Distill conversations into durable Obsidian knowledge"
+  default_prompt: "Use $lumentis to distill the complete current conversation into my configured Obsidian vault."
+policy:
+  allow_implicit_invocation: false

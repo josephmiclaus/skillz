@@ -11,6 +11,7 @@ npx skills add https://github.com/josephmiclaus/skillz --skill <skill-name>
 ## Skillz
 
 - [`devlog`](./skills/devlog): Maintain a structured project development log in `docs/devlog.md`.
+- [`lumentis`](./skills/lumentis): Distill conversations into durable, topic-focused Obsidian knowledge.
 
 ## License
 
