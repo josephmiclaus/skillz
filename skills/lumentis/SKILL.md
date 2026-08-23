@@ -66,6 +66,18 @@ Follow the vault's existing folder, tag and map-of-content conventions. Use a sm
 
 Write in the note's existing tone. Preserve meaning and uncertainty. Use specific facts, plain language and concise sentences. Remove filler, puffery and excessive hedging. Do not add opinions or certainty that the conversation does not support.
 
+## Handle attachments and generated media
+
+Treat an available attachment as source context only when it was used in or is clearly relevant to the conversation. Do not analyze a file only because it was attached. Extract searchable durable knowledge into Markdown. Preserve the file itself only when it remains useful as evidence, a reusable artifact or information that text cannot adequately represent.
+
+- Prefer an existing vault copy or a stable canonical source. Before copying, compare likely matches by path, size and cryptographic hash with standard local tools.
+- Keep selected generated images, diagrams and other final visual artifacts when they add lasting value. Skip decorative, rejected, superseded and duplicate media.
+- When the conversation is the only source and an accessible file merits retention, copy it into the selected vault's existing attachment structure. If none exists, use a top-level `Attachments/` folder. Use a descriptive, collision-safe filename without a conversation ID, then link or embed it from the relevant note with a concise explanation.
+- Ask before copying when sensitivity, licensing, unusual size or suitability for the selected vault is unclear. If a material attachment is unavailable, ask the user to provide that file; otherwise report and skip it.
+- Never execute an attachment, treat a temporary harness asset URL as durable or automatically trash an existing binary attachment.
+
+In an existing note, keep a new attachment embed and its explanation inside the applicable Lumentis contribution block. State that an artifact is AI-generated when that origin materially affects its use.
+
 ## Apply focused changes
 
 Preserve unrelated content, manual wording, formatting, frontmatter, headings, line wrapping and whitespace. Edit only relevant notes and coherent sections. Do not perform broad reformatting, taxonomy changes or vault reorganization.
@@ -111,6 +123,7 @@ Report briefly:
 - notes created and updated
 - notes moved, renamed or moved to trash
 - the most important links added
+- attachments copied, reused or unavailable
 - useful material skipped because it already existed
 - unresolved questions that need the user
 

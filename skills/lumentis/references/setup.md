@@ -32,6 +32,10 @@ Confirm that the directory exists, is accessible and has locally available note 
 
 To add, change or remove a vault later, edit only the configuration entry after confirming the intended name and path. Never change the vault or its files as part of configuration maintenance.
 
+## Configure attachments
+
+For each vault, open **Settings -> Files and links -> Default location for new attachments**, select **In the folder specified below** and enter `Attachments`. Apply the same convention on each device that edits a shared vault. Lumentis follows an existing vault convention or uses a top-level `Attachments/` folder when none exists. This setting does not need to block the active distillation.
+
 ## Enable recovery
 
 For each device that edits a vault:
