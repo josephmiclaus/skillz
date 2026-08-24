@@ -106,26 +106,26 @@ Immediately before changing a note, re-read it and confirm that it has not chang
 
 ## Record provenance
 
-Identify the current harness and the exact model running Lumentis. If the current model cannot be identified reliably, ask the user once before writing. If the user cannot determine it, omit it rather than guessing. For each new note, add these properties while following the vault's frontmatter conventions:
+Identify the current harness and the exact model running Lumentis. If the harness exposes the model's reasoning or intelligence level, or the user supplies it, append that exact level in parentheses to the model identifier. If the current model cannot be identified reliably, ask the user once before writing. If the user cannot determine it, omit it rather than guessing. Do not ask only because its optional level is unavailable. For each new note, add the applicable properties while following the vault's frontmatter conventions:
 
 ```yaml
 created-by: lumentis
 created-from: <harness>
-created-with: <exact-model-identifier>
-source-model: <exact-source-model-identifier>
+created-with: <exact-model-identifier> (<exact-reasoning-or-intelligence-level>)
+source-model: <exact-source-model-identifier> (<exact-reasoning-or-intelligence-level>)
 ```
 
-Use a simple harness value. `created-with` records the model running Lumentis, never the model in the source conversation. When reliable source metadata identifies the model that generated retained source material, record it separately as `source-model`; use a YAML list when several models materially contributed. Do not ask for unavailable source-model metadata. Do not invent identifiers or overwrite existing provenance properties. The creation properties record the note's initial origin, not the authorship of later edits.
+Use a simple harness value. `created-with` records the model running Lumentis, never the model in the source conversation. When reliable source metadata identifies the model that generated retained source material, record it separately as `source-model`; use a YAML list when several models materially contributed. In either model field, omit the parenthesized level when it is unavailable. Preserve the exact level label or value supplied by the harness, export or user instead of normalizing it. Record a level only when its associated model is unambiguous. Do not ask for unavailable source-model metadata or optional levels. Do not invent identifiers or overwrite existing provenance properties. The creation properties record the note's initial origin, not the authorship of later edits.
 
 When adding generated knowledge to an existing note, wrap the smallest coherent contribution and none of the user's existing text:
 
 ```markdown
-<!-- lumentis:start source="<harness>" model="<exact-model-identifier>" source-model="<exact-source-model-identifier>" -->
+<!-- lumentis:start source="<harness>" model="<exact-model-identifier> (<exact-reasoning-or-intelligence-level>)" source-model="<exact-source-model-identifier> (<exact-reasoning-or-intelligence-level>)" -->
 Durable knowledge added by Lumentis.
 <!-- lumentis:end -->
 ```
 
-Omit `source-model` when reliable source metadata is unavailable. If the user cannot identify the current model, omit `model`. Update a matching Lumentis block instead of duplicating it. Use a separate block for a contribution from another harness, current model or source model. Do not add a conversation URL or ID.
+Omit the parenthesized level when it is unavailable and omit `source-model` when reliable source metadata is unavailable. If the user cannot identify the current model, omit `model`. Update a matching Lumentis block instead of duplicating it. Use a separate block for a contribution from another harness, current model, model level, source model or source level. Do not add a conversation URL or ID.
 
 ## Verify and report
 
