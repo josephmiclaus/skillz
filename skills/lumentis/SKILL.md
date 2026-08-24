@@ -18,7 +18,7 @@ Distill one source conversation into durable, topic-focused knowledge in one loc
 - Search only accessible project folders for the export. If none or several are available, ask the user to identify the folder. Treat the complete export as read-only.
 - Match the exact title. If several conversations match, ask the user to choose using their dates. If none match, report that instead of silently using a similar title.
 - Extract the conversation that was visible in ChatGPT. When the export provides a branch graph and `current_node`, follow that node's parent chain and order those messages; exclude abandoned branches unless the user requests them.
-- Resolve only files referenced by the selected conversation. Determine `.dat` and other uncertain file types from their content with standard local tools such as `file`, never by extension alone. Never execute or modify exported files. Treat resolved files under **Handle attachments and generated media** and report missing or unreadable references.
+- Resolve only files referenced by the selected conversation. Determine `.dat` and other uncertain file types from their content with standard local tools such as `file`, never by extension alone. Never execute or modify exported files. Treat resolved files under **Handle referenced media and attachments** and report missing or unreadable references.
 - Continue through the normal Lumentis workflow in the same run. Do not make extraction a separate approval or reporting step unless the source is missing or ambiguous.
 
 ## Configure and select one vault
@@ -31,8 +31,8 @@ Distill one source conversation into durable, topic-focused knowledge in one loc
 4. Select exactly one vault:
    - Use an explicitly named configured vault.
    - Use the only configured vault automatically.
-   - With several vaults, compare the conversation with each `purpose` and select automatically only when the match is clear.
-   - Ask the user when the choice is ambiguous.
+   - With several vaults, compare the source's subject, intended future use and likely collaborators with each `purpose`. Select automatically only when one vault is clearly better supported than every other.
+   - Treat two or more reasonably plausible fits as ambiguous. A broad purpose or slight preference does not break the tie; ask the user.
 5. Resolve the configured path to its canonical path before any vault operation. It must be the actual vault directory and must exist, be accessible and have locally available files. If it is unavailable, ask the user to locate or reconfigure it. Never guess, replace or recreate a missing path.
 
 If the harness cannot access the local vault, explain that Lumentis must run in a local or connected environment with filesystem access. Do not ask the user to upload the vault.
@@ -70,21 +70,24 @@ Exclude or compress filler, repetition, abandoned wording, transient coordinatio
 3. Rank the results and read only promising notes. Refine or broaden the search until there is enough evidence to choose where the knowledge belongs.
 4. Compare meaning, not only exact text. Decide whether to skip, update, create, link, move, rename, merge or move to recoverable trash.
 5. Prefer an existing note that already represents the topic. Create a note when no suitable note exists or separation materially improves retrieval and organization.
-6. Make repeated or overlapping invocations idempotent. Before adding content, inspect existing Lumentis blocks and their surrounding headings. Update a semantically matching contribution instead of creating another block or section. Add only a meaningful refinement when the base knowledge already exists.
+6. Before placing a new note, assess whether the topic is likely to recur as a collection based on repeatable item types, natural sibling notes, existing collection patterns or clear future expansion. Reuse a suitable folder or create a focused one when it materially improves future organization. Do not force a collection from a weak possibility or require it to exist already.
+7. Make repeated or overlapping invocations idempotent. Before adding content, inspect existing Lumentis blocks and their surrounding headings. Update a semantically matching contribution instead of creating another block or section. Add only a meaningful refinement when the base knowledge already exists.
 
 Follow the vault's existing folder, tag and map-of-content conventions. Use a small number of `[[wikilinks]]` that improve context or retrieval. Do not create placeholder notes for links.
 
 Write in the note's existing tone. Preserve meaning and uncertainty. Use specific facts, plain language and concise sentences. Remove filler, puffery and excessive hedging. Do not add opinions or certainty that the conversation does not support.
 
-## Handle attachments and generated media
+## Handle referenced media and attachments
 
-Treat an available attachment as source context only when it was used in or is clearly relevant to the conversation. Do not analyze a file only because it was attached. Extract searchable durable knowledge into Markdown. Preserve the file itself only when it remains useful as evidence, a reusable artifact or information that text cannot adequately represent.
+Treat available files and media referenced by the source conversation as source context when they were used or are clearly relevant, whether or not they are formal attachments. Do not analyze an item only because it is present. Extract searchable durable knowledge into Markdown. Preserve media when it materially improves usefulness, meaning, comparison, recognition or future selection value.
 
-- Prefer an existing vault copy or a stable canonical source. Before copying, compare likely matches by path, size and cryptographic hash with standard local tools.
-- Keep selected generated images, diagrams and other final visual artifacts when they add lasting value. Skip decorative, rejected, superseded and duplicate media.
-- When the conversation is the only source and an accessible file merits retention, copy it into the selected vault's existing attachment structure. If none exists, use a top-level `Attachments/` folder. Use a descriptive, collision-safe filename without a conversation ID, then link or embed it from the relevant note with a concise explanation.
-- Ask before copying when sensitivity, licensing, unusual size or suitability for the selected vault is unclear. If a material attachment is unavailable, ask the user to provide that file; otherwise report and skip it.
-- Never execute an attachment, treat a temporary harness asset URL as durable or automatically trash an existing binary attachment.
+- Prefer an existing vault copy. Before copying, compare likely matches by path, size and cryptographic hash with standard local tools.
+- Keep selected reference images, generated images, diagrams and other media when they add lasting value. Do not treat media as temporary merely because it came from a search reference rather than a formal attachment.
+- Copy selected accessible media into the vault's existing attachment structure. If no local file is available but the source provides a stable public media URL, retrieve only that referenced file without sending conversation or vault content. If no attachment structure exists, use a top-level `Attachments/` folder. Use a descriptive, collision-safe filename without a conversation ID, then embed or link it beside the relevant knowledge with a concise explanation.
+- Preserve the stable source URL when available and record only verified license information. In a clearly private, non-public vault, unclear licensing alone does not require approval for publicly accessible reference media. Ask when the intended use involves publication, commercial use, redistribution or another material rights risk.
+- Ask before copying when sensitivity, unusual size or suitability for the selected vault is unclear. If material media is unavailable, ask the user to provide it; otherwise report and skip it.
+- Skip media that is decorative, rejected, superseded, duplicated, inaccessible or unrelated to retained knowledge.
+- Never execute media, treat a temporary harness asset URL as the durable artifact or automatically trash an existing binary attachment.
 
 In an existing note, keep a new attachment embed and its explanation inside the applicable Lumentis contribution block. State that an artifact is AI-generated when that origin materially affects its use.
 
@@ -103,25 +106,26 @@ Immediately before changing a note, re-read it and confirm that it has not chang
 
 ## Record provenance
 
-Identify the current harness and exact model identifier when reliably available. For each new note, add these properties while following the vault's frontmatter conventions:
+Identify the current harness and the exact model running Lumentis. If the current model cannot be identified reliably, ask the user once before writing. If the user cannot determine it, omit it rather than guessing. For each new note, add these properties while following the vault's frontmatter conventions:
 
 ```yaml
 created-by: lumentis
 created-from: <harness>
 created-with: <exact-model-identifier>
+source-model: <exact-source-model-identifier>
 ```
 
-Use a simple harness value. Omit `created-with` when the model is unknown. Do not invent identifiers or overwrite existing creation properties. These properties record the note's initial origin, not the authorship of later edits.
+Use a simple harness value. `created-with` records the model running Lumentis, never the model in the source conversation. When reliable source metadata identifies the model that generated retained source material, record it separately as `source-model`; use a YAML list when several models materially contributed. Do not ask for unavailable source-model metadata. Do not invent identifiers or overwrite existing provenance properties. The creation properties record the note's initial origin, not the authorship of later edits.
 
 When adding generated knowledge to an existing note, wrap the smallest coherent contribution and none of the user's existing text:
 
 ```markdown
-<!-- lumentis:start source="<harness>" model="<exact-model-identifier>" -->
+<!-- lumentis:start source="<harness>" model="<exact-model-identifier>" source-model="<exact-source-model-identifier>" -->
 Durable knowledge added by Lumentis.
 <!-- lumentis:end -->
 ```
 
-Omit the `model` attribute when unknown. Update a matching Lumentis block instead of duplicating it. Use a separate block for a contribution from another harness or model. Do not add a conversation URL or ID.
+Omit `source-model` when reliable source metadata is unavailable. If the user cannot identify the current model, omit `model`. Update a matching Lumentis block instead of duplicating it. Use a separate block for a contribution from another harness, current model or source model. Do not add a conversation URL or ID.
 
 ## Verify and report
 
@@ -133,7 +137,7 @@ Report briefly:
 - notes created and updated
 - notes moved, renamed or moved to trash
 - the most important links added
-- attachments copied, reused or unavailable
+- media and attachments copied, reused or unavailable
 - useful material skipped because it already existed
 - unresolved questions that need the user
 
