@@ -1,6 +1,6 @@
 ---
 name: lumentis
-description: Distill the complete current conversation into durable, topic-focused knowledge in one configured Obsidian vault, and configure local vault access when it is missing or explicitly requested. Use only when explicitly invoked.
+description: Distill the complete current conversation or one titled conversation from an accessible local OpenAI export into durable, topic-focused knowledge in one configured Obsidian vault, and configure local vault access when needed. Use only when explicitly invoked.
 license: MIT
 metadata:
   author: Joseph Miclaus (josephmiclaus)
@@ -9,7 +9,17 @@ metadata:
 
 # Lumentis
 
-Distill the complete current conversation into durable, topic-focused knowledge in one local Obsidian vault. Honor a narrower scope only when the user requests it. Preserve useful knowledge, not the transcript. Leave the source conversation unchanged.
+Distill one source conversation into durable, topic-focused knowledge in one local Obsidian vault. Preserve useful knowledge, not the transcript. Leave the source unchanged.
+
+## Select the source conversation
+
+- Plain `$lumentis` uses the complete current conversation. Honor a narrower current-conversation scope only when the user requests it.
+- `$lumentis export "<title>"` uses exactly one conversation from an accessible local OpenAI export. With `$lumentis export` and no title, ask for the title.
+- Search only accessible project folders for the export. If none or several are available, ask the user to identify the folder. Treat the complete export as read-only.
+- Match the exact title. If several conversations match, ask the user to choose using their dates. If none match, report that instead of silently using a similar title.
+- Extract the conversation that was visible in ChatGPT. When the export provides a branch graph and `current_node`, follow that node's parent chain and order those messages; exclude abandoned branches unless the user requests them.
+- Resolve only files referenced by the selected conversation. Determine `.dat` and other uncertain file types from their content with standard local tools such as `file`, never by extension alone. Never execute or modify exported files. Treat resolved files under **Handle attachments and generated media** and report missing or unreadable references.
+- Continue through the normal Lumentis workflow in the same run. Do not make extraction a separate approval or reporting step unless the source is missing or ambiguous.
 
 ## Configure and select one vault
 
