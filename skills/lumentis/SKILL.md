@@ -31,8 +31,9 @@ Distill one source conversation into durable, topic-focused knowledge in one loc
 4. Select exactly one vault:
    - Use an explicitly named configured vault.
    - Use the only configured vault automatically.
-   - With several vaults, compare the source's subject, intended future use and likely collaborators with each `purpose`. Select automatically only when one vault is clearly better supported than every other.
-   - Treat two or more reasonably plausible fits as ambiguous. A broad purpose or slight preference does not break the tie; ask the user.
+   - With several vaults, compare the source's subject, intended future use and likely collaborators with each `purpose`. Select automatically only when exactly one vault is clearly suitable and every other vault is clearly unsuitable.
+   - If any second vault could reasonably contain the knowledge, ask the user and wait for the answer before inspecting or changing a vault. Also ask when vault purposes overlap and the source does not establish its intended audience or use.
+   - Do not resolve ambiguity by treating the broadest vault as a default, inferring a weak preference or choosing the merely best-looking match.
 5. Resolve the configured path to its canonical path before any vault operation. It must be the actual vault directory and must exist, be accessible and have locally available files. If it is unavailable, ask the user to locate or reconfigure it. Never guess, replace or recreate a missing path.
 
 If the harness cannot access the local vault, explain that Lumentis must run in a local or connected environment with filesystem access. Do not ask the user to upload the vault.
@@ -79,17 +80,17 @@ Write in the note's existing tone. Preserve meaning and uncertainty. Use specifi
 
 ## Handle referenced media and attachments
 
-Treat available files and media referenced by the source conversation as source context when they were used or are clearly relevant, whether or not they are formal attachments. Do not analyze an item only because it is present. Extract searchable durable knowledge into Markdown. Preserve media when it materially improves usefulness, meaning, comparison, recognition or future selection value.
+Treat available files and media referenced by the source conversation as source context when they were used or are clearly relevant, whether or not they are formal attachments. Do not analyze an item only because it is present. Extract searchable durable knowledge into Markdown. For each retained topic or item, decide whether its referenced media materially improves usefulness, meaning, comparison, recognition, appeal or future selection.
 
 - Prefer an existing vault copy. Before copying, compare likely matches by path, size and cryptographic hash with standard local tools.
-- Keep selected reference images, generated images, diagrams and other media when they add lasting value. Do not treat media as temporary merely because it came from a search reference rather than a formal attachment.
-- Copy selected accessible media into the vault's existing attachment structure. If no local file is available but the source provides a stable public media URL, retrieve only that referenced file without sending conversation or vault content. If no attachment structure exists, use a top-level `Attachments/` folder. Use a descriptive, collision-safe filename without a conversation ID, then embed or link it beside the relevant knowledge with a concise explanation.
+- Retain a directly related reference image, generated image, diagram or other medium when it improves any of those qualities. An image is not decorative merely because it is illustrative, came from a search reference or can be described in text.
+- For every image selected for retention, copy the accessible file into the vault's existing attachment structure. If no local file is available but the source provides a stable public media URL, retrieve only that referenced file without sending conversation or vault content. If no attachment structure exists, use a top-level `Attachments/` folder. Use a descriptive, collision-safe filename without a conversation ID, then embed it beside the knowledge it supports with a concise explanation. Do not leave a selected image as a remote-only reference.
 - Preserve the stable source URL when available and record only verified license information. In a clearly private, non-public vault, unclear licensing alone does not require approval for publicly accessible reference media. Ask when the intended use involves publication, commercial use, redistribution or another material rights risk.
 - Ask before copying when sensitivity, unusual size or suitability for the selected vault is unclear. If material media is unavailable, ask the user to provide it; otherwise report and skip it.
-- Skip media that is decorative, rejected, superseded, duplicated, inaccessible or unrelated to retained knowledge.
+- Treat media as decorative only when removing it would not reduce the retained knowledge's meaning, recognition, comparison or selection value. Skip media that meets that test or is rejected, superseded, duplicated, inaccessible or unrelated.
 - Never execute media, treat a temporary harness asset URL as the durable artifact or automatically trash an existing binary attachment.
 
-In an existing note, keep a new attachment embed and its explanation inside the applicable Lumentis contribution block. State that an artifact is AI-generated when that origin materially affects its use.
+In an existing note, keep a new attachment embed and its explanation inside the applicable Lumentis contribution block. State that an artifact is AI-generated when that origin materially affects its use. Before reporting completion, verify that every selected media file exists inside the vault and every new embed resolves to it. Never silently omit selected media when copying or verification fails.
 
 ## Apply focused changes
 
